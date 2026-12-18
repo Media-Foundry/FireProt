@@ -2,6 +2,29 @@
 
 FireProt is an AMD GPU protein structure inference framework. Its architecture separates model-specific adapters from semantic operation contracts and AMD implementations.
 
+## Precision shared checkpoints — 2026-12-18
+
+The current store is `/media/990Pro/bio-toolkit/weights` (the actual directory
+spelling is `bio-toolkit`). The user explicitly requires physical files and
+direct script/config path changes, with no symbolic or hard-link replacements.
+Seven files moved from FireProt: four Protenix v0.5.0 variants into
+`protenix-v0.5.0/`, plus `atlasfold/`, `atlaslm3b/` and `openbind0/` with snapshot
+metadata retained. Full pre/post SHA-256 matches existing pins; total
+12,271,591,983 bytes, unchanged inodes, one link per file. Adjacent notes and
+toolkit indexes now cover 12 model groups and 24 checkpoint files.
+
+Eight maintained Precision requests directly reference the store, including
+the previously relocated `esm2-3b/` and `esm3-open/data/weights/` assets. Their
+hashes/workloads are unchanged; all eight pass CPU `inspect`, all referenced
+toolkit pins pass, and maintained configs/scripts/tensor glue have no old
+FireProt checkpoint path strings. Historical frozen experiment records keep
+their original paths; use the relocation receipt when making fresh requests.
+No GPU inference, source/environment change, download or legacy migration-gate
+release was performed. Evidence:
+`provenance/precision_bio_toolkit_relocation_20261218.json`; remote full receipt,
+plan, mover and pre-edit backups are in
+`/media/990Pro/bio-toolkit/provenance/fireprot-relocation-20261218/`.
+
 ## Current state: Rust framework validated (2026-10-05)
 
 The maintained Rust migration has passed the model, operator, CPU and independent

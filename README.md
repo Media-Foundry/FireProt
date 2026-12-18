@@ -247,6 +247,10 @@ attributed to it.
 
 ### Precision gfx1100 results — separate host
 
+Precision's checkpoints now use the shared physical store at
+`/media/990Pro/bio-toolkit/weights`; maintained requests reference it directly.
+See [current asset paths and relocation checks](docs/precision-setup.md#current-shared-checkpoint-locations--2026-12-18).
+
 Precision uses W7900 / gfx1100 with Torch 2.13/ROCm 10. The following are
 separate three-pair studies; each row keeps its own control and revision.
 

@@ -1,5 +1,23 @@
 # FireProt gfx11 handoff
 
+## Current asset paths — 2026-12-18
+
+Use `/media/990Pro/bio-toolkit/weights` for Precision checkpoints. Seven
+FireProt files (four Protenix v0.5.0 variants, AtlasFold, AtlasLM and OpenBind-0)
+were physically relocated with full pre/post SHA-256 checks and adjacent notes.
+Old paths have no symbolic or hard-link replacements. Eight maintained Precision
+request examples now use the direct shared-store paths, also fixing previously
+moved ESM2/ESM3 references. All eight pass CPU-only `inspect`; GPU inference was
+not rerun. Environments, upstream sources and old experiment records are unchanged.
+
+OpenFold3's current checkpoint is
+`/media/990Pro/bio-toolkit/weights/openbind0/of3-ob-2025-06-30-174k.pt`.
+The inference profile remains `configs/precision/openfold3-default.json`.
+Toolkit inventory: 12 model groups / 24 checkpoints. See
+`provenance/precision_bio_toolkit_relocation_20261218.json` and
+[current paths](docs/precision-setup.md#current-shared-checkpoint-locations--2026-12-18).
+The dated performance snapshot below retains its original scope and timing.
+
 Snapshot: 2026-10-19 UTC. Default integration base revision: `0db730d` (`master`).
 The checkpoint and softmax/reuse/copy/private-score qualifications are retained.
 This document now records the user-authorized maintained default promotion below.

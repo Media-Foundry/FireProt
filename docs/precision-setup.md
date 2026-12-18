@@ -5,6 +5,44 @@ The top-level checkout tracks `master` from the FireProt GitHub repository.
 This host has Navi 31 / gfx1100 GPUs; DiamondHill's gfx90a binaries and measured
 speedups do not establish compatibility or performance here.
 
+## Current shared checkpoint locations — 2026-12-18
+
+Precision's shared model store is **`/media/990Pro/bio-toolkit/weights`**
+(`bio-toolkit`, not `bio-tookit`). Seven remaining FireProt checkpoints were
+physically relocated there, retaining original filenames and Atlas snapshot
+metadata. No symbolic or hard links were created; the former files are absent.
+
+| Model | Path relative to `/media/990Pro/bio-toolkit/weights/` |
+| --- | --- |
+| Protenix Base, Mini-default, Mini-ESM, Tiny-default v0.5.0 | `protenix-v0.5.0/protenix_{base_default,mini_default,mini_esm,tiny_default}_v0.5.0.pt` |
+| AtlasFold 260703 | `atlasfold/snapshot/weights/atlasfold-260703.pth` |
+| AtlasLM-3B base | `atlaslm3b/snapshot/weights/atlaslm_3b_base.pth` |
+| OpenFold3 / OpenBind-0 | `openbind0/of3-ob-2025-06-30-174k.pt` |
+| Previously consolidated ESM2-3B and contact regression | `esm2-3b/esm2_t36_3B_UR50D.pt`, `esm2-3b/esm2_t36_3B_UR50D-contact-regression.pt` |
+| Previously consolidated ESM3-open | `esm3-open/data/weights/esm3_sm_open_v1.pth` |
+| Previously consolidated ESMFold2 with ESMC | `esmfold2/snapshot/` |
+| Previously consolidated original ESMFold v1 | `esmfold-v1/esmfold_3B_v1.pt` |
+
+The seven newly moved files total 12,271,591,983 bytes. Full SHA-256 before and
+after relocation matches the existing request pins; each file remains a regular
+file with one link and the same inode. Adjacent `<checkpoint>.md` notes record
+the model, Python interface, size, hash and former location. The toolkit's root
+README, weight index and `inventory.json` now cover 12 model groups and 24
+checkpoint files, including its earlier ESM assets.
+
+Eight maintained Precision request files directly use the shared store:
+the native/FireProt ESM2 and ESM3 B4 requests, plus the native N1000 and default
+N124/N1000/N1536 OpenFold3 requests. Their weight hashes and scientific settings
+are unchanged. All eight pass CPU-only Rust `inspect`; all referenced toolkit
+asset pins were checked. The inference command and profiles are unchanged.
+Historical frozen experiments retain their original path strings; apply the
+recorded relocation map to a fresh request when reproducing them.
+
+This was an asset check, with no new GPU inference or performance measurement.
+Environments, upstream model sources and the old migration release gate were
+not changed. See [relocation receipt](../provenance/precision_bio_toolkit_relocation_20261218.json)
+and `Precision:/media/990Pro/bio-toolkit/provenance/fireprot-relocation-20261218/`.
+
 ## OpenFold3 maintained Precision default
 
 The recommended Precision entry is now the maintained published **out-of-place
@@ -140,7 +178,11 @@ Full SHA-256 checks identify the reusable ESM2, ESM3 and ESMFold v1 files.
 They are copied into stable FireProt asset paths, rather than referenced through
 another project's temporary directory. Original files are preserved.
 
-## Asset layout and migration
+## Historical asset layout and migration — October 2026
+
+The destinations in this section describe the original migration. Current
+shared checkpoint paths are listed above; this historical manifest was not
+rewritten to imply that its old release/verification gate completed.
 
 The explicit manifest contains **49 files / 52,778,669,198 bytes**. Of this,
 **11,253,416,040 bytes** are reused locally and **41,525,253,158 bytes** require
@@ -172,7 +214,7 @@ pins. Source and destination identities are retained under
 verification; `verified-assets.json` is written only after every destination
 file passes complete SHA-256 verification. No checkpoint is added to Git.
 
-**Migration status: transfer and final destination verification are in progress.**
+**Historical October status: transfer and final destination verification were incomplete.**
 
 ### Detached Wi-Fi transfer
 
@@ -425,10 +467,10 @@ target/release/fireprot esm /tmp/my-esm3-fireprot.json \
 ## Qualified gfx1100 ESM2 exact-loading route
 
 Precision has the published ESM2-3B checkpoint at
-`runtime/checkpoint/esm2_t36_3B_UR50D.pt` (5,678,116,398 bytes, SHA-256
+`/media/990Pro/bio-toolkit/weights/esm2-3b/esm2_t36_3B_UR50D.pt` (5,678,116,398 bytes, SHA-256
 `7de8b4082ba15891959ab368b77ce3886697af1efb16d3c9e9e7b0c5d3f07500`) and
 the contact-regression companion at
-`runtime/checkpoint/esm2_t36_3B_UR50D-contact-regression.pt` (SHA-256
+`/media/990Pro/bio-toolkit/weights/esm2-3b/esm2_t36_3B_UR50D-contact-regression.pt` (SHA-256
 `4da500eab246481dc9c8c95bc7b1d02f2803d761c380b0e95186d4a07d0fc84e`).
 The request uses the official fair-esm `v2.0.0` source at commit
 `0b59d87ebef95948c735b1f7aad463dc6dfa991b`; all 30 package Python files match
@@ -547,10 +589,11 @@ runner and CLI imports pass. The prepared native request/profile are
 `configs/precision/openfold3-native.json`; request inspection is CPU-only and
 does not establish that inference works.
 
-The 2,287,872,989-byte OpenBind-0 checkpoint is now installed at
+The 2,287,872,989-byte OpenBind-0 checkpoint was installed on 2026-10-17 at
 `runtime/weights/openbind0/of3-ob-2025-06-30-174k.pt`, with independently verified
 source and destination SHA-256
 `bd43301c011d5f87580d3e8b548658869433e4488399feb03035ba248f8e29e4`.
+Its current shared-store location is listed above; the bytes and hash are unchanged.
 The original migration verified other assets, but its replacement sender waited
 for a release that never arrived after `atlaslm-b4-refresh` finalization failed.
 There was no OpenFold3 checkpoint or partial file on Precision at inspection.
